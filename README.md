@@ -99,27 +99,8 @@ Built with **FastAPI**, accepting 7-day behavioral history and returning a struc
 ├── requirements.txt
 └── README.md
 ```
-## Installation
-```bash
-git clone https://github.com/<username>/pet-health-monitor.git
-cd pet-health-monitor
-pip install -r requirements.txt
-```
 
-## Requirements
-```
-fastapi
-uvicorn
-scikit-learn
-shap
-pandas
-joblib
-pydantic
-```
-
-## Run
+## Run API
 ```bash
 uvicorn main:app --reload
 ```
-
-API docs available at `http://127.0.0.1:8000/docs`
