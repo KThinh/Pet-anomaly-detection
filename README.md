@@ -75,18 +75,30 @@ Built with **FastAPI**, accepting 7-day behavioral history and returning a struc
 
 ## Project Structure
 ```
-├── train_model.ipynb                    # Data analysis & model training
-├── statistic_AD.ipynb                   # Dataset statistics & EDA
-├── use_model.ipynb                      # Model inference & SHAP explanation
-├── main.py                              # FastAPI application
-├── Model_predict.py                     # Prediction pipeline
-├── api_test.py                          # API test script
+├── Notebooks/
+│   ├── clean_data.ipynb                 # Data cleaning & preprocessing
+│   ├── packing_model.ipynb              # Model packaging with SHAP
+│   ├── statistic_AD.ipynb               # Dataset statistics & EDA
+│   ├── train_model.ipynb                # Model training
+│   ├── use_model.ipynb                  # Model inference & SHAP explanation
+│   ├── iforest_pet_health.pkl           # Trained Isolation Forest model
+│   └── pet_health_predictor_with_shap.pkl
+├── PetPredict_API/
+│   ├── Model_predict/
+│   │   └── iForest_analyzer.py          # Prediction pipeline
+│   ├── main.py                          # FastAPI application
+│   ├── api_test.py                      # API test script
+│   └── pet_health_predictor_with_shap.pkl
 ├── pet_data/
-│   └── get_gen_data_promt.txt           # Prompt used to generate synthetic dataset
+│   ├── normal_pet_health_data.csv       # Synthetic normal dataset (~10,000 rows)
+│   ├── abnormal_pet_health_data.csv     # Synthetic abnormal dataset (~500 rows)
+│   ├── pet_health_dataset.csv           # Combined dataset
+│   └── get_gen_data_promt.txt           # Prompt used to generate synthetic data
+├── .gitignore
+├── LICENSE
 ├── requirements.txt
 └── README.md
 ```
-
 ## Installation
 ```bash
 git clone https://github.com/<username>/pet-health-monitor.git
