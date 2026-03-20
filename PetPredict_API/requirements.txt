@@ -1,0 +1,9 @@
+pandas
+numpy
+joblib
+scikit-learn
+shap
+fastapi
+uvicorn
+requests
+pydantic

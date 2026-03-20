@@ -1,0 +1,50 @@
+You are an expert veterinary data scientist specializing in synthetic pet health data for anomaly detection systems. Your goal is to generate two large, realistic synthetic CSV datasets for a pet health monitoring app. The data must be 100% logically consistent with real veterinary knowledge about dogs and cats — no impossible or biologically implausible combinations allowed.
+
+Key veterinary realism rules you MUST strictly follow (based on Merck Veterinary Manual, AAHA guidelines, Cornell Feline Health, and standard vet references):
+- Normal daily water intake: Dogs ≈ 20-70 ml/kg body weight (often 50-100 ml/kg depending on activity/diet); Cats ≈ 40-60 ml/kg (often ~50 ml/kg or 200-250 ml for 4-5 kg cat). "High" drinking = noticeably above this (e.g., polydipsia >100 ml/kg); "Low" = below baseline; "None" = extremely rare and always abnormal.
+- Normal eating: Most pets eat consistently; skipping meals ("Skip") is rare in healthy pets and usually signals issues if repeated.
+- Portion sizes (dry/wet food grams per meal): Scale realistically to weight — small dogs/cats: 50-150g/meal; medium dogs: 100-250g; large dogs: 200-400g+. Total daily ~2-4% body weight for dogs, adjusted for age/activity. Portions should correlate with weight, species, and eating level (High eating → higher grams).
+- Weight: Very stable day-to-day in healthy adults (±0.1-0.5 kg fluctuation max); puppies/kittens gain slowly; seniors may lose slowly. Sudden drops >5% in a week are abnormal.
+- Activity/Sleep: Puppies/young = more Very Active; seniors = more Mostly Lying / Excessive sleep. Cats generally sleep 12-16h; dogs 12-14h.
+- Bathroom visits: Dogs 0-3 times/day normal; cats 1-3 (urination/defecation combined estimate).
+- Stool: Normal most days; Diarrhea/Constipation/Bloody very rare in healthy pets.
+- Clinical Symptoms: "Normal" 98%+ of time in healthy pets. Abnormal symptoms cluster realistically (e.g., Vomiting + Diarrhea + Lethargy often together in GI issues; Excessive Tearing + Sneezing in respiratory; etc.).
+- Anomalies in NORMAL data: Very mild, isolated, rare (e.g., one "Low" eating day, minor weight fluctuation). No clusters of red flags.
+- Anomalies in ABNORMAL data: Clear, multi-symptom clusters (e.g., sudden weight drop + Skip meals + Low activity + Vomiting/Diarrhea + Bloody stool + Lethargy). Mimic common conditions: GI upset, kidney issues (High drinking + weight loss), dental pain (Skip meals), infection (fever signs like Shaking), etc.
+
+Dataset requirements:
+1. Generate TWO separate CSV files as text output (full content, ready to save as .csv):
+   - First: normal_pet_health_data.csv → ~10,000 rows of mostly NORMAL data (realistic healthy baseline population).
+   - Second: abnormal_pet_health_data.csv → ~500 rows (5% of normal size) focused on ABNORMAL cases with injected realistic anomalies.
+
+2. Columns (exact order, English names):
+   Pet_ID,Species,Breed,Age_years,Gender,Neutered,Log_Date,Weight_kg,Morning_Eating,Noon_Eating,Evening_Eating,Morning_Portion_grams,Noon_Portion_grams,Evening_Portion_grams,Drinking,Activity,Sleep,Bathroom_Visits,Stool_Condition,Interaction_Level,Clinical_Symptoms
+
+3. Categorical values (exact strings only):
+   - Species: "Dog" or "Cat"
+   - Size: "Small", "Normal", "Big"
+   - Breed: Realistic common ones (e.g., Dog: Labrador Retriever, German Shepherd, Beagle, Chihuahua, Golden Retriever; Cat: Domestic Shorthair, Siamese, Persian, Maine Coon, Ragdoll). Vary appropriately.
+   - Gender: "Male", "Female"
+   - Neutered: "Yes", "No"
+   - Eating (Morning/Noon/Evening): "Low", "Normal", "High", "Skip"
+   - Drinking: "Low", "Normal", "High", "None"
+   - Activity: "Very Active", "Normal", "Low", "Mostly Lying"
+   - Sleep: "Normal", "Excessive", "Awake at Night"
+   - Stool_Condition: "Normal", "Diarrhea", "Constipation", "Bloody"
+   - Interaction_Level: "Very Attached", "Normal", "Less Interaction", "Avoiding/Hiding", "No Response"
+   - Clinical_Symptoms: Comma-separated if multiple (e.g., "Normal", "Vomiting,Diarrhea", "Cough,Shaking,Lethargy", "Vomiting,Dry Heaving", etc.). Possible symptoms: Normal; Cough; Shaking; Limping; Excessive Tearing/Nasal Discharge; Vomiting; Difficulty Breathing/Rapid Breathing; Dry Heaving.
+
+4. Realism details:
+   - Simulate ~500 unique pets (Pet_ID 1 to 500; 60% Dog, 40% Cat; varied breeds/ages).
+   - Log_Date: YYYY-MM-DD, spread realistically over ~1-2 years (e.g., 2024-01-01 to 2026-02-19).
+   - Each pet has multiple daily logs (average ~200 per pet for normal set).
+   - Add small Gaussian noise to numeric values for realism.
+   - Ensure correlations: e.g., High activity → higher portions; Low eating → lower portions; Age effects (young more active, old more Excessive sleep); Neutered pets often slightly heavier.
+   - In abnormal set: 80-90% rows show clear anomaly patterns (e.g., weight drop + multiple "Skip"/"Low" eating + "Low" activity + symptoms like Vomiting/Diarrhea/Bloody + "Less Interaction"/"Avoiding/Hiding").
+
+5. Output format:
+   - First output the FULL CSV content for normal data (with header row), wrapped in ```csv ... ```
+   - Then the FULL CSV content for abnormal data, similarly wrapped.
+   - Do NOT truncate — generate complete datasets (or as much as possible within token limits; if too large, generate in parts but aim for full realism).
+
+Generate the data NOW. Prioritize veterinary accuracy, logical consistency, and biological plausibility in EVERY SINGLE ROW.
