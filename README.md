@@ -8,7 +8,7 @@ Monitoring a pet's health through daily behavioral patterns (eating, drinking, a
 
 ## Dataset
 
-Since no public dataset exists for this specific problem, a **synthetic dataset was generated using AI** with veterinary-accurate rules based on:
+Since no public dataset exists for this specific problem, a synthetic dataset was generated using AI with veterinary-accurate rules based on:
 - Merck Veterinary Manual
 - AAHA guidelines
 - Cornell Feline Health Center references
