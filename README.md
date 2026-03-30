@@ -24,12 +24,13 @@ The generation prompt enforces biological plausibility in every row — realisti
 
 ## Approach
 
-- **Anomaly Detection:** Isolation Forest (unsupervised) — no labeled data required for training
+- **Anomaly Detection Model:** Isolation Forest
 - **Explainability:** SHAP TreeExplainer to surface top contributing features per prediction
 - **Rule-based layers:**
-  - *Habit Shift Detection* — flags persistent behavioral change over ≥3 consecutive days
-  - *Weight Shift Detection* — flags clinically significant weight change (>5% loss, >10% gain)
-- **Alert System:** 3-level output — `0` Normal / `1` Yellow Alert / `2` Red Alert
+  - *Trend AI*: Only use the iForest model's predictions to detect anomalies during the first 3 days of a user using the app. 
+  - *Habit Shift Detection*: flags persistent behavioral change over ≥3 consecutive days
+  - *Weight Shift Detection*: flags clinically significant weight change (>5% loss, >10% gain)
+- **Alert System:** 3-level output `0` Normal / `1` Yellow Alert / `2` Red Alert
 
 ## API
 
